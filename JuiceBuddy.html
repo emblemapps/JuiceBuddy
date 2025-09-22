@@ -201,7 +201,7 @@ body {
 <form id="grad1">
 
 <span style="margin:auto; display:table; font-family:'Courgette';
- letter-spacing: 1px; padding-bottom: 5px; font-size: 20px; color:rgb(0,0,120);">Juice Buddy V1.11 <button type="button" id="helpButton" class="custom-button" style="position: absolute; right: 1em;"> Help </button> </span>
+ letter-spacing: 1px; padding-bottom: 5px; font-size: 20px; color:rgb(0,0,120);">Juice Buddy V1.12 <button type="button" id="helpButton" class="custom-button" style="position: absolute; right: 1em;"> Help </button> </span>
  
  <!-- The Modal -->
 <div id="myModal" class="modal">
@@ -233,7 +233,7 @@ body {
 <!--PGVG_RATIO SLIDER-->
 <div class="slidecontainer">
 <label for="PgVgRatio" id="pg_ratio_label" style="font-size: 14px; color:rgb(0,0,0);">PG/VG Ratio</label>
-  <input type="range" min="0" max="100" value="50" class="slider" id="PGRat" name="PgVgRatio" >
+  <input type="range" min="0" max="100" value="40" class="slider" id="PGRat" name="PgVgRatio" >
   <p></p>
 </div> 
 
@@ -263,8 +263,6 @@ body {
   </td>
   
   <tr>
-  
-  
 		 
 <!--	
 <tr>	
@@ -326,8 +324,8 @@ master_totalOutputJuiceMl = DJuiceOutSlider.value/10.0
 }
 
 DRatSlider.oninput = function() { 
- // DeemsRatioSliderLabel.innerHTML =  "Deems Ratio (g/ml) 1:" + (this.value /10.0);
- // DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
+   //DeemsRatioSliderLabel.innerHTML =  "Deems Ratio (g/ml) 1:" + (this.value /10.0);
+   DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
   calculate();
 }
 
@@ -355,9 +353,16 @@ function calculate()
 	
 	var deemyRatio =0;
 	if(DeemsRatioNumberManuallyEntered==0) //if we had a slider-entered deems ratio
-	{
-		 deemyRatio = DRatSlider.value /10.0;
-		 DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
+	{ 
+		 deemyRatio = parseFloat(DeemsRatioTextInField.value.substring(2));
+		 if(isNaN(deemyRatio)) 
+		 {
+			DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
+			deemyRatio = DRatSlider.value/10.0;
+		 }
+		// console.log("deemyRat =" + deemyRatio);
+		 
+		 //DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
 		
 	}
 	else //if we had a manually-entered deems ratio
@@ -437,8 +442,16 @@ else
 
 let PGRatio = 100 - (PgVgSlider.value);
 
-let deemyRatio = DRatSlider.value /10.0;
-master_totalOutputJuiceMl = (deemsWeightMg * (deemyRatio + 0.95))/1000.0
+//let deemyRatio = DRatSlider.value /10.0;
+// let deemyRatio = parseFloat(DeemsRatioTextInField.value.substring(2));
+
+		let deemyRatio = parseFloat(DeemsRatioTextInField.value.substring(2));
+		 if(isNaN(deemyRatio)) 
+		 {
+			DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
+			deemyRatio = DRatSlider.value/10.0;
+		 }
+ master_totalOutputJuiceMl = (deemsWeightMg * (deemyRatio + 0.95))/1000.0
 
 DJuiceOutSlider.value = master_totalOutputJuiceMl*10.0;
 totalJuiceSliderLabel.innerHTML = "Total Djuice Required " + ((master_totalOutputJuiceMl).toFixed(1)) + "ml";
@@ -458,7 +471,8 @@ VGml_Field.value =  (vgMl.toFixed(2))  + "ml  (" + (vgG.toFixed(2)) + "g)";
  
  
  totalWeightField.innerHTML= "<span style=\"font-size: 13px; color:rgb(120,40,40);\">Total weight of your djuice will be " + totalJuiceWeight.toFixed(2) + "g</span>";
- DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
+ //DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
+ DeemsRatioTextInField.value = "1:" + (deemyRatio);
 }
 
 function calculateForDeemsFieldWeight()
@@ -517,13 +531,8 @@ function calculateFromDRatioText(source)
 }
 
 
-
-
 	/**alert("JuiceBuddy tells you how make your desired d-juice\n\nSay you need a total of 3.0ml of 1:4 d-juice using 70PG/30VG, adjust the top three sliders to match these amounts, then read off the PG, VG and deems from the lower text fields.\n\nIf you just want to mix by a certain deems weight & don't know the final volume, adjust the bottom slider or edit the \"deems(mg)\" field to match the weight you want to use.\n\nTraffic lights are a rough solubility guide (deems is insoluble in VG). Also note that the volume of PG increases significantly when deems is dissolved in it\n\nWhen mixing, suggest dissolving the deems in PG first (clean deems dissolves easily at room temp) and then adding the VG\n\nI find it much easier to measure PG and VG by weight, so these are included in the text fields.\n\nPlease report any bugs or suggestions to Minty via his Discord");
-*/
-  
-	
-	
+	*/
 
 // Get the modal
 var modal = document.getElementById("myModal");
