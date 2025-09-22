@@ -67,7 +67,6 @@ border-radius: 9px; /* Opera 10.5, IE9, Saf5, Chrome, FF4 */
 	font-weight: 600;
 	cursor: pointer;
 	height: 100\%; 
-	
 }
 
 .custom-button:hover {
@@ -183,19 +182,26 @@ body {
   cursor: pointer;
 }
 
+.textInputField
+{
+  background-color: #ccFFFF;
+  color: #000000;
+  font-size: 14px;
+  width: 40px;
+  padding: 0px 0px 0px 0px;  /*top.right,bottom,left only internal space*/
+  margin:  0px 0px 0px 5px;
+}
+
 </style>
 <link href='https://fonts.googleapis.com/css?family=Courgette' rel='stylesheet'>
 </head>
 <body>
 
-
-
 <!-- <form class="borderexample"> -->
 <form id="grad1">
 
 <span style="margin:auto; display:table; font-family:'Courgette';
- letter-spacing: 1px; padding-bottom: 5px; font-size: 20px; color:rgb(0,0,120);">Juice Buddy V1.10 <button type="button" id="helpButton" class="custom-button" style="position: absolute; right: 1em;"> Help </button> </span>
- 
+ letter-spacing: 1px; padding-bottom: 5px; font-size: 20px; color:rgb(0,0,120);">Juice Buddy V1.11 <button type="button" id="helpButton" class="custom-button" style="position: absolute; right: 1em;"> Help </button> </span>
  
  <!-- The Modal -->
 <div id="myModal" class="modal">
@@ -203,7 +209,7 @@ body {
   <!-- Modal content -->
   <div class="modal-content">
     <span class="close">&times;</span>
-    <p>JuiceBuddy tells you how make your desired d-juice<p>Say you need a total of 3.0ml of 1:4 d-juice using 70PG/30VG, adjust the top three sliders to match these amounts then read off the PG, VG and deems from the lower text fields.<p>If you just want to mix by a certain deems weight & don't know the final volume, adjust the bottom slider or edit the "deems(mg)" field to match the weight you want to use.<p>A rough solubility guide (deems is insoluble in VG) is included. Note that the volume of PG increases significantly when deems is dissolved in it.<p>When mixing, suggest dissolving the deems in PG first (clean deems dissolves easily at room temp) and then adding the VG<p>I find it much easier to measure PG and VG by weight, so these are included in the text fields.<p>Please report any bugs or suggestions to Minty via the Discord</p>
+    <p>JuiceBuddy tells you how make your desired d-juice<p>Say you need a total of 3.0ml of 1:4 d-juice using 70PG/30VG, adjust the top three sliders (deems ratio can be entered manually) to match these amounts then read off the PG, VG<p> and deems from the lower text fields. To mix by a certain deems weight & don't know the final volume, adjust the bottom slider or edit the "deems(mg)" field to match the weight you want to use.<p>A rough solubility guide (deems is insoluble in VG) is included. Note that the volume of PG increases significantly when deems is dissolved in it.<p>When mixing, suggest dissolving the deems in PG first (clean deems dissolves easily at room temp) and then adding the VG<p>I find it much easier to measure PG and VG by weight, so these are included in the text fields.<p>Please report any bugs or suggestions to Minty via the Discord</p>
   </div>
 
 </div>
@@ -218,7 +224,8 @@ body {
 
 <!--DEEMS_RATIO SLIDER-->
 <div class="slidecontainer">
-<label for="DeemsRatio" id="deems_Ratio_label" style="font-size: 14px; color:rgb(0,0,0);">Deems Ratio</label>
+<label for="DeemsRatio" id="deems_Ratio_label" style="font-size: 14px; color:rgb(0,0,0);">Deems Ratio (g/ml)</label>
+<input type="text" class="textInputField"  id="DeemsRatioTextIn"  value="-" oninput= calculateFromDRatioText(this)>
   <input type="range" min="5" max="100" value="40" class="slider" id="DRat" name="DeemsRatio" >
   <p></p>
 </div> 
@@ -241,7 +248,6 @@ body {
 <input type="text" id="PGmlgField" name="PGmlgField" size="13">
 
 <td rowspan="2" style="text-align: center;" id="lightsImg"> </td>
-
 					
 <tr>
 <td> <label for="VGmlField" style="font-size: 13px; color:rgb(0,0,50);">VG &nbsp</label>
@@ -275,6 +281,7 @@ body {
 
 <script>
 var master_totalOutputJuiceMl=3.0;//must be start value of slider
+var DeemsRatioNumberManuallyEntered=0.0;
 var DRatSlider = document.getElementById("DRat")
 var DJuiceOutSlider = document.getElementById("DJuiceOut");
 var PgVgSlider =  document.getElementById("PGRat");
@@ -282,18 +289,19 @@ var PGmlg_Field =  document.getElementById("PGmlgField");   PGmlg_Field.readOnly
 var VGml_Field =  document.getElementById("VGmlField");   VGml_Field.readOnly = true;
 var DeemsMg_Field = document.getElementById("DeemsmgFieldNEW");  DeemsmgFieldNEW.readOnly = false;
 
-var DeemsRatioSliderLabel = document.getElementById("deems_Ratio_label"); 
+//var DeemsRatioSliderLabel = document.getElementById("deems_Ratio_label"); 
 var totalJuiceSliderLabel = document.getElementById("total_juice_label");
 var PgVgRatioSliderLabel = document.getElementById("pg_ratio_label");
 var trafficLightsCell = document.getElementById("lightsImg");
 var DeemsOutMg_Slider = document.getElementById("DeemsOutMgSlider");
-
+var DeemsRatioTextInField = document.getElementById("DeemsRatioTextIn");
 
 
 <!--COMPONENT_INITITIALISERS---------------------------------------------------------------->
 
 totalJuiceSliderLabel.innerHTML = "Total Djuice Required " + ((DJuiceOutSlider.value/10.0).toFixed(1)) + "ml"; 
-DeemsRatioSliderLabel.innerHTML = "Deems Ratio (g/ml) 1:" + (DRatSlider.value /10.0);
+//DeemsRatioSliderLabel.innerHTML = "Deems Ratio (g/ml) 1:" + (DRatSlider.value /10.0);
+DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
 PgVgRatioSliderLabel.innerHTML = "PG/VG (" +(100-PgVgSlider.value) + "/" + (PgVgSlider.value) +")" ;
 
 <!--PRE-LOAD IMAGES---------------------------------------------------------------->
@@ -318,7 +326,8 @@ master_totalOutputJuiceMl = DJuiceOutSlider.value/10.0
 }
 
 DRatSlider.oninput = function() { 
-  DeemsRatioSliderLabel.innerHTML =  "Deems Ratio (g/ml) 1:" + (this.value /10.0);
+ // DeemsRatioSliderLabel.innerHTML =  "Deems Ratio (g/ml) 1:" + (this.value /10.0);
+ // DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
   calculate();
 }
 
@@ -342,9 +351,22 @@ calculate();
 
 function calculate() 
 {
-	//var totalOutputJuiceMl = DJuiceOutSlider.value/10.0;
 	var totalOutputJuiceMl = master_totalOutputJuiceMl;
-	var deemyRatio = DRatSlider.value /10.0;
+	
+	var deemyRatio =0;
+	if(DeemsRatioNumberManuallyEntered==0) //if we had a slider-entered deems ratio
+	{
+		 deemyRatio = DRatSlider.value /10.0;
+		 DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
+		
+	}
+	else //if we had a manually-entered deems ratio
+	{
+		deemyRatio=DeemsRatioNumberManuallyEntered;
+		DeemsRatioNumberManuallyEntered=0;
+		DRatSlider.value=deemyRatio*10;
+	}
+	
 	var pgRatio =  100 - (PgVgSlider.value);
 	var totalInputJuiceMl = totalOutputJuiceMl /((0.95 / deemyRatio ) + 1.0);
 	var pgMl = (pgRatio/100.0) * totalInputJuiceMl;
@@ -436,7 +458,7 @@ VGml_Field.value =  (vgMl.toFixed(2))  + "ml  (" + (vgG.toFixed(2)) + "g)";
  
  
  totalWeightField.innerHTML= "<span style=\"font-size: 13px; color:rgb(120,40,40);\">Total weight of your djuice will be " + totalJuiceWeight.toFixed(2) + "g</span>";
- 
+ DeemsRatioTextInField.value = "1:" + (DRatSlider.value /10.0);
 }
 
 function calculateForDeemsFieldWeight()
@@ -457,6 +479,44 @@ s=s.trim();
   }
   return true;
 }
+
+
+
+
+function calculateFromDRatioText(source)
+{  
+	if (DeemsRatioTextInField.value.length<2 ) {DeemsRatioTextInField.value = "1:"; return;}
+
+	let deemsratioText = DeemsRatioTextInField.value.substring(2);
+	
+		if ( !onlyDigits (deemsratioText) ) 
+	{
+		DeemsRatioTextInField.value = DeemsRatioTextInField.value.substring(0, DeemsRatioTextInField.value.length - 1);
+		return;
+	}
+
+	let deemsratio = parseInt(deemsratioText);
+	
+	if (deemsratio==0) 
+	{
+		DeemsRatioTextInField.value = "1:"; return;
+	}
+	
+	if(isNaN(deemsratio)) 
+	{
+		PGmlg_Field.value	= " ?";
+		VGml_Field.value 	= " ?";
+		DeemsMg_Field.value = " ?";
+		return;
+	}
+	
+	DeemsRatioNumberManuallyEntered= deemsratio;
+	
+	//console.log("here" + DeemsRatioNumberManuallyEntered);
+	calculate();
+}
+
+
 
 
 	/**alert("JuiceBuddy tells you how make your desired d-juice\n\nSay you need a total of 3.0ml of 1:4 d-juice using 70PG/30VG, adjust the top three sliders to match these amounts, then read off the PG, VG and deems from the lower text fields.\n\nIf you just want to mix by a certain deems weight & don't know the final volume, adjust the bottom slider or edit the \"deems(mg)\" field to match the weight you want to use.\n\nTraffic lights are a rough solubility guide (deems is insoluble in VG). Also note that the volume of PG increases significantly when deems is dissolved in it\n\nWhen mixing, suggest dissolving the deems in PG first (clean deems dissolves easily at room temp) and then adding the VG\n\nI find it much easier to measure PG and VG by weight, so these are included in the text fields.\n\nPlease report any bugs or suggestions to Minty via his Discord");
