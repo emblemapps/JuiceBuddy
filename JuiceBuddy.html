@@ -89,7 +89,7 @@ color:  #ffffff;
   border-width:3px;
   border-style:solid;
   border-color:#287EC7;
-  padding:1em;
+  padding:0.5em;
 }
 
 .slidecontainer {
@@ -189,7 +189,7 @@ body {
   font-size: 14px;
   width: 40px;
   padding: 0px 0px 0px 0px;  /*top.right,bottom,left only internal space*/
-  margin:  0px 0px 0px 5px;
+  margin:  0px 0px 5px 5px;
 }
 
 </style>
@@ -200,8 +200,13 @@ body {
 <!-- <form class="borderexample"> -->
 <form id="grad1">
 
+<!--
 <span style="margin:auto; display:table; font-family:'Courgette';
- letter-spacing: 1px; padding-bottom: 5px; font-size: 20px; color:rgb(0,0,120);">Juice Buddy V1.12 <button type="button" id="helpButton" class="custom-button" style="position: absolute; right: 1em;"> Help </button> </span>
+ letter-spacing: 1px; padding-bottom: 5px; font-size: 20px; color:rgb(0,0,120);">Juice Buddy V1.13</span>
+ -->
+
+ <span style="margin:auto; display:table; font-family:'Courgette';
+ letter-spacing: 1px; padding-bottom: 5px; font-size: 20px; color:rgb(0,0,120);">Juice Buddy V1.13</span>
  
  <!-- The Modal -->
 <div id="myModal" class="modal">
@@ -209,7 +214,7 @@ body {
   <!-- Modal content -->
   <div class="modal-content">
     <span class="close">&times;</span>
-    <p>JuiceBuddy tells you how make your desired d-juice<p>Say you need a total of 3.0ml of 1:4 d-juice using 70PG/30VG, adjust the top three sliders (deems ratio can be entered manually) to match these amounts then read off the PG, VG<p> and deems from the lower text fields. To mix by a certain deems weight & don't know the final volume, adjust the bottom slider or edit the "deems(mg)" field to match the weight you want to use.<p>A rough solubility guide (deems is insoluble in VG) is included. Note that the volume of PG increases significantly when deems is dissolved in it.<p>When mixing, suggest dissolving the deems in PG first (clean deems dissolves easily at room temp) and then adding the VG<p>I find it much easier to measure PG and VG by weight, so these are included in the text fields.<p>Please report any bugs or suggestions to Minty via the Discord</p>
+    <p>JuiceBuddy tells you how make your desired d-juice<p>Say you need a total of 3.0ml of 1:4 d-juice using 70PG/30VG, adjust the top three sliders (deems ratio can be entered manually) to match these amounts then read off the PG, VG<p> and deems from the lower text fields. To mix by a certain deems weight & don't know the final volume, adjust the bottom slider or edit the "deems(mg)" field to match the weight you want to use.<p>A rough solubility guide (deems is insoluble in VG) is included. Note that the volume of PG increases significantly when deems is dissolved in it.<p>When mixing, suggest dissolving the deems in PG first (clean deems dissolves easily at room temp) and then adding the VG<p>I find it much easier to measure PG and VG by weight, so these are included in the text fields.<p>Please report any bugs or suggestions to Minty via the Discord
   </div>
 
 </div>
@@ -217,14 +222,14 @@ body {
 
 <!--TOTAL_DJUICE SLIDER-->
 <div class="slidecontainer">
-  <label for="TotalJuice" id="total_juice_label" style="font-size: 14px; color:rgb(0,0,0);">Total Djuice Required</label>
+  <label for="TotalJuice" id="total_juice_label" style="font-size: 14px; color:rgb(0,0,70);">Total Djuice Required</label>
   <input type="range" min="10" max="70" value="30" class="slider" id="DJuiceOut" name="TotalJuice">
   <p></p>
 </div> 
 
 <!--DEEMS_RATIO SLIDER-->
 <div class="slidecontainer">
-<label for="DeemsRatio" id="deems_Ratio_label" style="font-size: 14px; color:rgb(0,0,0);">Deems Ratio (g/ml)</label>
+<label for="DeemsRatio" id="deems_Ratio_label" style="font-size: 14px; color:rgb(0,0,70);">Deems Ratio (g/ml)</label>
 <input type="text" class="textInputField"  id="DeemsRatioTextIn"  value="-" oninput= calculateFromDRatioText(this)>
   <input type="range" min="5" max="100" value="40" class="slider" id="DRat" name="DeemsRatio" >
   <p></p>
@@ -232,7 +237,7 @@ body {
 
 <!--PGVG_RATIO SLIDER-->
 <div class="slidecontainer">
-<label for="PgVgRatio" id="pg_ratio_label" style="font-size: 14px; color:rgb(0,0,0);">PG/VG Ratio</label>
+<label for="PgVgRatio" id="pg_ratio_label" style="font-size: 14px; color:rgb(0,0,70);">PG/VG Ratio</label>
   <input type="range" min="0" max="100" value="40" class="slider" id="PGRat" name="PgVgRatio" >
   <p></p>
 </div> 
@@ -244,25 +249,38 @@ body {
 		
 <table>	
 <tr>	
-<td><label for="PGmlgField" style="font-size: 13px; color:rgb(0,0,50);">PG &nbsp</label>
-<input type="text" id="PGmlgField" name="PGmlgField" size="13">
+<td colspan="2" style="width:60%" ><label for="PGmlgField" style="font-size: 13px; color:rgb(0,0,50);">PG&nbsp </label>
+<input type="text" id="PGmlgField" name="PGmlgField" size="12">
+</td>
 
-<td rowspan="2" style="text-align: center;" id="lightsImg"> </td>
+<td rowspan="1" style="text-align: center;" id="lightsImg"> </td>
+</tr>
 					
 <tr>
-<td> <label for="VGmlField" style="font-size: 13px; color:rgb(0,0,50);">VG &nbsp</label>
-<input type="text" id="VGmlField" name="VGmlField" size="13">
+<td colspan="2"> <label for="VGmlField" style="font-size: 13px; color:rgb(0,0,50);">VG&nbsp </label>
+<input type="text" id="VGmlField" name="VGmlField" size="12">
+</td>
 
-<tr> 		
-<td><label for="DeemsmgFieldNEW" style="font-size: 13px; color:rgb(0,0,50);">Deems(mg)  &nbsp </label>
+</tr>
+<tr> 
+		
+<td colspan="2"> <label for="DeemsmgFieldNEW" style="font-size: 13px; color:rgb(0,0,50);">Deems(mg)  &nbsp </label>
 <input type="text"  id="DeemsmgFieldNEW" name="DeemsmgFieldNEW" size="4"><p>
+
+</td>
 <td>
 <div class="slidecontainer">
- <input type="range" style="padding:0em;" min="0" max="300" value="40" class="slider" id="DeemsOutMgSlider" name="DeemsOutMgSlider" >
-  </div> 
+ <input type="range" min="0" max="300" value="40" class="slider" id="DeemsOutMgSlider" name="DeemsOutMgSlider" >
+</div> 
   </td>
-  
   <tr>
+  
+  
+  <!--
+  style="margin:auto; display:table; font-family:'Courgette';
+ letter-spacing: 1px; padding-bottom: 5px;
+  
+  -->
 		 
 <!--	
 <tr>	
@@ -270,10 +288,16 @@ body {
 <label for="logField">Log Field<label>
      <input type="text" id="logField" name="logField" size="40" >
 	 -->
+	 
+	 
 </table>	
 
-<span style="color:rgb(0,0,50);" id="totalWeightField"> </span>	
+<span style="color:rgb(0,0,50);" id="totalWeightField"> </span>	<button type="button" id="helpButton" class="custom-button" style="margin: 0px 0px 0px 60px;"> Help </button>
+
+
+
 </form>	
+
 
 	
 
@@ -521,6 +545,8 @@ function calculateFromDRatioText(source)
 		PGmlg_Field.value	= " ?";
 		VGml_Field.value 	= " ?";
 		DeemsMg_Field.value = " ?";
+		totalWeightField.innerHTML= "<span style=\"font-size: 13px; color:rgb(120,40,40);\">Total weight of your djuice will be " 
+		 + "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;?</span>";
 		return;
 	}
 	
@@ -531,8 +557,6 @@ function calculateFromDRatioText(source)
 }
 
 
-	/**alert("JuiceBuddy tells you how make your desired d-juice\n\nSay you need a total of 3.0ml of 1:4 d-juice using 70PG/30VG, adjust the top three sliders to match these amounts, then read off the PG, VG and deems from the lower text fields.\n\nIf you just want to mix by a certain deems weight & don't know the final volume, adjust the bottom slider or edit the \"deems(mg)\" field to match the weight you want to use.\n\nTraffic lights are a rough solubility guide (deems is insoluble in VG). Also note that the volume of PG increases significantly when deems is dissolved in it\n\nWhen mixing, suggest dissolving the deems in PG first (clean deems dissolves easily at room temp) and then adding the VG\n\nI find it much easier to measure PG and VG by weight, so these are included in the text fields.\n\nPlease report any bugs or suggestions to Minty via his Discord");
-	*/
 
 // Get the modal
 var modal = document.getElementById("myModal");
