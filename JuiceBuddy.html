@@ -216,7 +216,7 @@ body {
 
 /* Change background color of buttons on hover */
 .tab button:hover {
-  background-color: #f1fff4;
+  background-color: #c0ffc0;
 }
 
 /* Create an active/current tablink class */
@@ -227,10 +227,9 @@ body {
 /* Style the tab content */
 .tabcontent {
   display: none;
-  padding: 4px 12px; /*at sides of sliders y,x */
+  padding: 4px 12px 0 0; /*at sides of sliders y,x */
   border: 1px solid #ccc;
   border-top: none;
-  
 }
 
 .tablerowspacer
@@ -245,6 +244,14 @@ body {
 	font-size: 10px;
 	font-style: italic;
 	padding: 3px 0px 3px 0px;  /*top.right,bottom,left only internal space*/
+	margin:  0px 0px 0px 10px;
+}
+
+.mediumText  
+{
+	font-size: 14px; 
+	color:rgb(0,0,70);
+	padding: 5px 0px 5px 0px;  /*top.right,bottom,left only internal space*/
 	margin:  0px 0px 0px 10px;
 }
 
@@ -271,7 +278,7 @@ img
 <div id="grad1">
 
  <span style="margin:auto; display:table; font-family:'Courgette';
- letter-spacing: 1px; padding-bottom: 5px; font-size: 20px; color:rgb(0,0,120);">Juice Buddy V2.2</span>
+ letter-spacing: 1px; padding-bottom: 5px; font-size: 20px; color:rgb(0,0,120);">Juice Buddy V2.3</span>
  
  <!-- The Modal -->
 <div id="myModal" class="modal">
@@ -284,10 +291,10 @@ img
 
 </div>
  
- 
   <div class="tab">
-  <button class="tablinks" onclick="openCity(event, 'IngredientsTab')" id="defaultOpen">Input Qtys</button>
-  <button class="tablinks" onclick="openCity(event, 'HowMuch2MixTab')">Level Pics</button>
+  <button class="tablinks" onclick="openTab(event, 'IngredientsTab')" id="defaultOpen">Input Qtys</button>
+  <button class="tablinks" onclick="openTab(event, 'HowMuch2MixTab')">Tank Info</button>
+  <button class="tablinks" onclick="openTab(event, 'OtherTools')">Other Tools</button>
   </div>
  
  <div id="IngredientsTab" class = "tabcontent">
@@ -345,30 +352,13 @@ img
 </div> 
   </td>
   <tr>
-  
-  
-  <!--
-  style="margin:auto; display:table; font-family:'Courgette';
- letter-spacing: 1px; padding-bottom: 5px;
-  
-  -->
-		 
-<!--	
-<tr>	
-<td colspan="3">
-<label for="logField">Log Field<label>
-     <input type="text" id="logField" name="logField" size="40" >
-	 -->
-	 
-	 
+ 	 
 </table>	
 
 <span style="color:rgb(0,0,50);" id="totalWeightField"> </span>	<button type="button" id="helpButton" class="custom-button" style="margin: 0px 0px 0px 60px;"> Help </button>
 </div>
 
-
 <!----------------------------------------------------------------------------------------------------------->
-
 
 <div id="HowMuch2MixTab" class = "tabcontent">
 
@@ -382,8 +372,39 @@ img
 <tr><td><span id="infoPanelLine1" name="infoPanelLine1"></span></td></tr>
 <tr><td><span id="infoPanelLine2" name="infoPanelLine2"></span></td></tr>
 </table>
-
 </div>
+
+
+<div id="OtherTools" class = "tabcontent">
+<li class = "mediumText"><a href="https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/wirebuddy" target="_blank">Wirebuddy</a> coil & Wattage helper for your tank
+<li class = "mediumText"><a href="https://sites.google.com/view/mintylovesrue/djuice/juice-transformer" target="_blank">Juice Transformer</a> change any djuice mix into any other
+<li class = "mediumText"><a href="https://sites.google.com/view/mintylovesrue/djuice/bug-buddy" target="_blank">Bug Buddy</a> Watts offset calc for mods affected by the SS bug
+<li class = "mediumText">AWG Buddy - simple AWG to mm/inch converter (shown below)
+
+<div  style="padding-top: 15px;"></div>
+
+<form id="grad1" style="border-color:#00aaaa;">
+<span style="margin:auto; display:table; font-family:'Courgette';
+ letter-spacing: 1px; padding-bottom: 0px; font-size: 18px; color:rgb(0,0,120);">AWG Buddy</span>
+
+<span style="margin:auto; display:table; font-family:'Courgette';
+ letter-spacing: 1px; padding-bottom: 10px; font-size: 16px; color:rgb(0,0,120);"></span>
+		
+<table>	
+<tr>	
+<td><label for="AwgField">AWG </label>
+<input type="text" id="AwgField" name="AwgField" size="4">
+</td>
+
+				
+<td> <label for="MmDiameterField">&nbsp&nbspDiameter </label>
+<input type="text" id="MmDiameterField" name="MmDiameterField" size="16">
+</td>
+
+
+</table>		
+</form>	
+
 </div>	
 
 <script>
@@ -427,7 +448,6 @@ PgVgSlider.oninput = function() {
  DeemsOutMg_Slider.oninput = function() {
  calculateForDeemsSliderWeight();
  }
- 
  
  DeemsMg_Field.oninput = function()
  {
@@ -570,6 +590,31 @@ s=s.trim();
   return true;
 }
 
+//calculate();
+//dn (mm) = 0.127 mm × 92(36-n)/39
+//D(AWG) = 0.005 * 92 ((36-AWG)/39)
+//for AWGBuddy
+function calculateAWG2MM() 
+{
+    if(Awg_Field.value.trim().length==0)
+	{
+	MmDiameter_Field.value = "-";
+	return
+	}
+	if(!onlyDigits(Awg_Field.value))
+	{
+		Awg_Field.value		   = "-";
+        MmDiameter_Field.value = "-"	
+	    return;
+	}
+	var mm = 0.127 * Math.pow (92, ((36-Awg_Field.value)/39));
+	//MmDiameter_Field.value=mm.toFixed(3) + "mm"; //toFixed converts to String 
+	
+	//var inch = mm.toFixed(3) / 25.4;
+	var inch = 0.005 * Math.pow (92, ((36-Awg_Field.value)/39));
+	MmDiameter_Field.value=mm.toFixed(3) + "mm, " + inch.toFixed(4) + "″"; //toFixed converts to String 
+}
+
 
 
 
@@ -608,8 +653,6 @@ function calculateFromDRatioText(source)
 	calculate();
 }
 
-
-
 // Get the modal
 var modal = document.getElementById("myModal");
 
@@ -638,7 +681,7 @@ window.onclick = function(event) {
 
 var activeTab = '';
 
-function openCity(evt, cityName) {
+function openTab(evt, cityName) {
   var i, tabcontent, tablinks;
   tabcontent = document.getElementsByClassName("tabcontent");
   for (i = 0; i < tabcontent.length; i++) {
@@ -651,72 +694,9 @@ function openCity(evt, cityName) {
   document.getElementById(cityName).style.display = "block";
   evt.currentTarget.className += " active";
   activeTab=cityName;
-  
-  //calculate();
 }
+
 document.getElementById("defaultOpen").click();
-
-
-/**
-tankMap.set("Arbiter 2",   		  		"https://i.postimg.cc/kgWXzWy9/Arbiter2Post-Images.jpg");
-tankMap.set("Arbiter Solo", 	  		"https://i.postimg.cc/WpG13GkG/Arbiter-Solo-Post-Images.jpg");
-tankMap.set("Berserker V2", 			"https://i.postimg.cc/nrNFJXjg/Beserker-V2-Post-Images.jpg");
-tankMap.set("Berserker V2 Mini",		"https://i.postimg.cc/wMnqp1yG/Berserker-Mini-V2-Post-Images.jpg");
-tankMap.set("Blaze Solo V1/V2",   		"https://i.postimg.cc/sxTFWgyZ/Blaze-Solo-Post-Images.jpg");
-tankMap.set("Blaze",              "Awaiting image for Blaze");
-tankMap.set("Blotto V1/Mini",     "Awaiting image for Blotto");
-tankMap.set("Bonza Pro",          "Awaiting image for Bonza Pro");
-tankMap.set("Dead Rabbit V1",     		"https://i.postimg.cc/pdrBXtxn/Dead-Rabbit-V1-Post-Images.jpg");
-tankMap.set("Dead Rabbit V3 (3.5 straight 3.5ml glass)",  		"https://i.postimg.cc/V65mrJHZ/DRV3Std-Straight-Glass-Post-Images.jpg");
-tankMap.set("Dead Rabbit V3 (2ml TPD glass)",  					"https://i.postimg.cc/Fz1LskPb/DRV3Tpd-Glass-Post-Images.jpg");
-tankMap.set("Dead Rabbit V4",                                   "https://i.postimg.cc/PfybsczZ/Dead-Rabbit-V4-Post-Images.jpg");  
-tankMap.set("Dead Rabbit Solo V1/V2",  	"https://i.postimg.cc/K8tpTYm3/Dead-Rabbit-Solo-Post-Images.jpg");
-tankMap.set("Destiny",     		       	"https://i.postimg.cc/28yV3qFP/Destiny-Post-Images.jpg");
-tankMap.set("Fat Rabbit Solo V2", 		"https://i.postimg.cc/dty5M0Zc/Fat-Rabbit-Solo-V2-Post-Images.jpg");
-tankMap.set("Fat Rabbit V2",     	 	"https://i.postimg.cc/wTM73tQ8/Fat-Rabbit-V2-Post-Images.jpg");
-tankMap.set("Kylin Mini V2",    		"https://i.postimg.cc/hGzYG0f4/Kylin-Mini-V2-Post-Images.jpg");
-tankMap.set("Kylin V3",           		"https://i.postimg.cc/R06Y0TNv/Kylin-V3-Post-Images.jpg");
-tankMap.set("Merlin Mini",        "Awaiting image for Merlin Mini");
-tankMap.set("Gear V1 (straight glass)", "https://i.postimg.cc/Dy1L2wGV/OFRF-Gear-V1-Post-Images.jpg");
-tankMap.set("Gear V1 (bubble glass)",   "https://i.postimg.cc/Xvqryjr7/OFRF-Gear-V1-Bubble-Post-Images.jpg");
-tankMap.set("Siren V2 22mm MTL",       	"https://i.postimg.cc/tJ8qjsZc/Siren-V2-Mini-22mm-Post-Images.jpg");
-tankMap.set("Steam Crave Meson",  "Awaiting image for Meson");
-tankMap.set("Zeus X",     		  		"https://i.postimg.cc/0jhkszKg/Zues-X-Post-Images.jpg");
-*/
-
-
-/*
-var tankMap = new Map(), select = document.getElementById('tankPics');
-Images from imgbb.com as PostImages (above) were taking too long to load
-
-tankMap.set("Arbiter 2",   		  		"https://i.ibb.co/n5wM75W/Arbiter2-Post-Images.jpg");								///////////////////////////
-tankMap.set("Arbiter Solo", 	  		"https://i.ibb.co/gLX6YxMY/Arbiter-Solo-Post-Images.jpg");							///////////////////////////
-tankMap.set("Berserker V2", 			"https://i.ibb.co/gMd9TPqd/Beserker-V2-Post-Images.jpg"); 							///////////////////////////
-tankMap.set("Berserker V2 Mini",		"https://i.ibb.co/0pvgWYJW/Berserker-Mini-V2-Post-Images.jpg");						///////////////////////////
-tankMap.set("Blaze Solo V1/V2",   		"https://i.ibb.co/mry86VDB/Blaze-Solo-Post-Images.jpg");							///////////////////////////
-//tankMap.set("Blaze Solo V2",   	 	 "Awaiting image for Blaze Solo V2");							
-tankMap.set("Blaze",              		"Awaiting image for Blaze");
-tankMap.set("Blotto Mini",     			"Awaiting image for Blotto");
-tankMap.set("Bonza Pro",          		"https://i.ibb.co/MDf03b2b/Bonza-Pro-Post-Images.jpg");								///////////////////////////
-tankMap.set("Dead Rabbit V1",     		"https://i.ibb.co/5gzVc6wf/Dead-Rabbit-V1-Post-Images.jpg"); 						///////////////////////////
-tankMap.set("Dead Rabbit V3 (straight 3.5ml glass)",  "https://i.ibb.co/mCLbhmbs/DRV3-Std-Straight-Glass-Post-Images.jpg"); ///////////////////////////
-tankMap.set("Dead Rabbit V3 (2ml TPD glass)",  	"https://i.ibb.co/jkf7X2LY/DRV3-Tpd-Glass-Post-Images.jpg");				///////////////////////////
-tankMap.set("Dead Rabbit V4",                   "https://i.ibb.co/Mx9qmYcX/Dead-Rabbit-V4-Post-Images.jpg");				///////////////////////////
-tankMap.set("Dead Rabbit Solo V1/V2",  	"https://i.ibb.co/BVKKXsJw/Dead-Rabbit-Solo-Post-Images.jpg"); 						///////////////////////////			
-tankMap.set("Destiny",     		       	"https://i.ibb.co/YBn8hK1L/Destiny-Post-Images.jpg");								///////////////////////////
-tankMap.set("Fat Rabbit Solo V2", 		"https://i.ibb.co/RGFnLbmS/Fat-Rabbit-Solo-V2-Post-Images.jpg");					///////////////////////////
-tankMap.set("Fat Rabbit V2",     	 	"https://i.ibb.co/ksZjnbMV/Fat-Rabbit-V2-Post-Images.jpg");							///////////////////////////
-tankMap.set("Kylin Mini V2",    		"https://i.ibb.co/sv7tRT9L/Kylin-Mini-V2-Post-Images.jpg");							///////////////////////////                             
-tankMap.set("Kylin V3",           		"https://i.ibb.co/TBsPMWRL/Kylin-V3-Post-Images.jpg");								////////////////////////////
-tankMap.set("Merlin Mini",        "Awaiting image for Merlin Mini");
-tankMap.set("Gear V1 (straight glass)", "https://i.ibb.co/fznzK7bR/OFRF-Gear-V1-Post-Images.jpg");   						////////////////////////////
-tankMap.set("Gear V1 (bubble glass)",   "https://i.ibb.co/WdcVqdW/OFRF-Gear-V1-Bubble-Post-Images.jpg");					////////////////////////////
-tankMap.set("Siren V2 22mm MTL",       	"https://i.ibb.co/KphT0g1D/Siren-V2-Mini-22mm-Post-Images.jpg");					////////////////////////////
-tankMap.set("Steam Crave Meson",  "Awaiting image for Meson");
-tankMap.set("Zeus X",     		  		"https://i.ibb.co/4nYVTDNF/Zues-X-Post-Images.jpg"); 								////////////////////////////
-
-*/
-
 var tankMap = new Map(), select = document.getElementById('tankPics');
 //Images from imgbb.com as PostImages (above) were taking too long to load
 
@@ -727,9 +707,8 @@ tankMap.set("Berserker V2 Mini",		"https://i.ibb.co/0pvgWYJW/Berserker-Mini-V2-P
 tankMap.set("Blaze Solo V1",   		"https://i.ibb.co/mry86VDB/Blaze-Solo-Post-Images.jpg https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/rta-tank-reviews/tank-reviews-dtl/blaze-solo-rta-genuine");
 //tankMap.set("Blaze Solo V2",   	 	 "Awaiting image for Blaze Solo V2");							
 //tankMap.set("Blaze",              		"Awaiting image for Blaze");
-
 tankMap.set("Blotto Mini",     		"https://i.ibb.co/hJPf4JFm/Blotto-Mini-Post-Images.jpg NOREVIEW");
-tankMap.set("Bonza Pro",          		"https://i.ibb.co/MDf03b2b/Bonza-Pro-Post-Images.jpg https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/rta-tank-reviews/tank-reviews-dtl/bonza-pro-rta");
+tankMap.set("Bonza Pro",          	"https://i.ibb.co/MDf03b2b/Bonza-Pro-Post-Images.jpg https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/rta-tank-reviews/tank-reviews-dtl/bonza-pro-rta");
 tankMap.set("Dead Rabbit V1",     		"https://i.ibb.co/5gzVc6wf/Dead-Rabbit-V1-Post-Images.jpg https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/rta-tank-reviews/tank-reviews-dtl/dead-rabbit-v1-clone"); 
 tankMap.set("Dead Rabbit V3 (straight 3.5ml glass)",  "https://i.ibb.co/mCLbhmbs/DRV3-Std-Straight-Glass-Post-Images.jpg https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/rta-tank-reviews/tank-reviews-dtl/dead-rabbit-v3-rta"); 
 tankMap.set("Dead Rabbit V3 (2ml TPD glass)",  	"https://i.ibb.co/jkf7X2LY/DRV3-Tpd-Glass-Post-Images.jpg https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/rta-tank-reviews/tank-reviews-dtl/dead-rabbit-v3-rta");
@@ -742,7 +721,7 @@ tankMap.set("Fat Rabbit V2",     	 	"https://i.ibb.co/ksZjnbMV/Fat-Rabbit-V2-Pos
 tankMap.set("Kylin Mini V2",    		"https://i.ibb.co/sv7tRT9L/Kylin-Mini-V2-Post-Images.jpg https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/rta-tank-reviews/tank-reviews-dtl/kylin-mini-v2-clone");                            
 tankMap.set("Kylin V3",           		"https://i.ibb.co/TBsPMWRL/Kylin-V3-Post-Images.jpg https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/rta-tank-reviews/tank-reviews-dtl/kylin-v3-clone");
 
-//tankMap.set("Merlin Mini",        "Awaiting image for Merlin Mini");
+tankMap.set("Merlin Mini",        "https://i.ibb.co/Q7hWRrSP/Merlin-Mini-Post-Images.jpg NOREVIEW");
 tankMap.set("Gear V1 (straight glass)", "https://i.ibb.co/fznzK7bR/OFRF-Gear-V1-Post-Images.jpg https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/rta-tank-reviews/tank-reviews-dtl/ofrf-gear-clone"); 
 tankMap.set("Gear V1 (bubble glass)",   "https://i.ibb.co/WdcVqdW/OFRF-Gear-V1-Bubble-Post-Images.jpg https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/rta-tank-reviews/tank-reviews-dtl/ofrf-gear-clone");	
 
@@ -754,7 +733,7 @@ tankMap.set("Zeus X",     		  		"https://i.ibb.co/4nYVTDNF/Zues-X-Post-Images.jp
 tankMap.forEach((value, key) => {
   select.add(new Option(key, value) )
 });
-select.selectedIndex = 0;
+select.selectedIndex = 8;
 
 function showTankImage()
 {		
@@ -776,7 +755,8 @@ function showTankImage()
 	let reviewOutStr = "";
 	if (reviewLink != "NOREVIEW")
 	{
-	reviewOutStr = "See <a href=\"" + LinkTextArray[1] + "\">my review of the " + tankName + "</a>";
+	// target = _blank opens link in new tab
+	reviewOutStr = "See <a href=\"" + LinkTextArray[1] + "\" target=\"_blank\">my review of the " + tankName + "</a>";
 	}
 	else
 	{
@@ -785,11 +765,26 @@ function showTankImage()
 	
 	document.getElementById("infoPanelLine2").innerHTML = `${reviewOutStr}`;  	
 }
-
-let defaultString = "<img src=\"https://i.postimg.cc/V65mrJHZ/DRV3Std-Straight-Glass-Post-Images.jpg\" + alt=\"DRV3Std-Straight-Glass-Post-Images\" >";
+let defaultString = "<img src=\"https://i.postimg.cc/V65mrJHZ/DRV3Std-Straight-Glass-Post-Images.jpg\" + alt=\"DRV3Std-Straight-Glass-Post-Images\">" 
 document.getElementById("infoPanelLine1").innerHTML = `${defaultString}`;
 
-</script>
+let defaultReviewString= "See <a href=\" https://sites.google.com/view/mintylovesrue/rebuildable-tank-atomisers/rta-tank-reviews/tank-reviews-dtl/dead-rabbit-v3-rta\" target=\"_blank\">my review of the Dead Rabbit V3</a>";
+document.getElementById("infoPanelLine2").innerHTML = `${defaultReviewString}`;  
 
+//AWGBuddy inits
+var Awg_Field =  document.getElementById("AwgField");   Awg_Field.readOnly = false;
+var MmDiameter_Field =  document.getElementById("MmDiameterField");   MmDiameter_Field.readOnly = true;
+
+Awg_Field.value=32;
+calculateAWG2MM();
+
+
+<!--END OF COMPONENT_INITITIALISERS----------------------------------------------------------------> 
+
+ Awg_Field.oninput = function()
+ {
+	calculateAWG2MM();
+ }
+</script>
 </body>
 </html>
